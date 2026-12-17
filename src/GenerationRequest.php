@@ -42,21 +42,21 @@ final class GenerationRequest
     }
 
     public static function textToImage(string $prompt, string $aspectRatio = '1:1', int $variations = 1): self
-  {
+    {
         return new self('text-to-image', $prompt, $aspectRatio, $variations, null);
-  }
+    }
 
     public static function imageToImage(string $sourceImage, string $prompt, string $aspectRatio = '1:1', int $variations = 1): self
-  {
+    {
         $ext = strtolower(pathinfo($sourceImage, PATHINFO_EXTENSION));
         if ($ext !== '' && !in_array($ext, self::SUPPORTED_FORMATS, true)) {
             throw new InvalidArgumentException('Unsupported source image format: ' . $ext);
         }
         return new self('image-to-image', $prompt, $aspectRatio, $variations, $sourceImage);
-  }
+    }
 
     public function toArray(): array
-  {
+    {
         $data = [
             'mode' => $this->mode,
             'prompt' => $this->prompt,
@@ -68,68 +68,5 @@ final class GenerationRequest
             $data['source_image'] = $this->sourceImage;
         }
         return $data;
-  }
+    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
