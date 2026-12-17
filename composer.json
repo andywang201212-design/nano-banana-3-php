@@ -1,0 +1,11 @@
+{
+  "name": "andywang201212-design/nano-banana-3",
+  "description": "PHP helper for building Text-to-Image and Image-to-Image generation requests for Nano Banana 3 (https://nanobanana3-ai.org/)",
+  "type": "library",
+  "license": "MIT",
+  "homepage": "https://nanobanana3-ai.org/",
+  "keywords": ["ai", "image-generator", "photo-editor", "text-to-image", "image-to-image"],
+  "authors": [{"name": "Nano Banana 3", "homepage": "https://nanobanana3-ai.org/"}],
+  "require": {"php": ">=7.4"},
+  "autoload": {"psr-4": {"NanoBanana3\\": "src/"}}
+}
